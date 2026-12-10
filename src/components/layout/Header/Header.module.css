@@ -23,9 +23,9 @@
 }
 
 .logo {
-  height: 38px;
+  display: block;
+  height: 60px;
   width: auto;
-  filter: brightness(0) invert(1);
 }
 
 .nav {
@@ -110,4 +110,118 @@
 .surveyButton:hover {
   background: #fff;
   color: var(--he-night);
+}
+
+/* --- menu wrapper: invisible on desktop, a drop-down panel on mobile --- */
+.menu {
+  display: contents;
+}
+
+.burger {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  .inner {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .logo {
+    height: 50px;
+  }
+
+  .burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 11px;
+    background: none;
+    border: 1px solid var(--he-line-dark);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  .burger:focus-visible {
+    outline: 2px solid var(--he-red);
+    outline-offset: 2px;
+  }
+
+  .burgerLine {
+    display: block;
+    height: 2px;
+    background: #fff;
+    transition: transform .25s ease, opacity .2s ease;
+  }
+
+  /* three lines fold into an X */
+  .burgerOpen .burgerLine:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burgerOpen .burgerLine:nth-child(2) { opacity: 0; }
+  .burgerOpen .burgerLine:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - 100%);
+    overflow-y: auto;
+    background: var(--he-night);
+    border-bottom: 1px solid var(--he-line-dark-soft);
+    padding: 8px var(--he-gutter) 24px;
+  }
+
+  .menuOpen {
+    display: block;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .navLink,
+  .navLinkActive {
+    display: block;
+    padding: 15px 0;
+    font-size: 17px;
+    border-bottom: 1px solid var(--he-line-dark-soft);
+  }
+
+  .navLinkActive {
+    color: #fff;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--he-line-dark-soft);
+    box-shadow: inset 3px 0 0 var(--he-red);
+    padding-left: 14px;
+  }
+
+  .actions {
+    margin: 22px 0 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .callLink {
+    font-size: 15px;
+  }
+
+  .surveyButton {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 20px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 1200px) and (prefers-reduced-motion: reduce) {
+  .burgerLine {
+    transition: none;
+  }
 }

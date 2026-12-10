@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../../../assets/images/brand/logo-hawkeye-cut.png'
+import logo from '../../../assets/images/brand/logo-hawkeye-lockup.svg'
 import { useOpenState } from '../../../hooks/useOpenState'
 import { ROUTES } from '../../../routes'
 import styles from './Footer.module.css'

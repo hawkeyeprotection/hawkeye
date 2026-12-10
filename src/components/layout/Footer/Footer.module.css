@@ -13,9 +13,9 @@
 }
 
 .logo {
-  height: 36px;
-  width: auto;
-  filter: brightness(0) invert(1);
+  display: block;
+  width: min(360px, 100%);
+  height: auto;
 }
 
 .blurb {
