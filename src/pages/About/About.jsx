@@ -20,7 +20,7 @@ const CLAUSES = [
   {
     n: '01',
     title: 'Transparency',
-    body: 'Wage sheets, EPF ECRs, ESIC challans, and muster rolls are issued to you monthly, in full, as per need. Nothing about your own deployment is ours to keep.',
+    body: 'Wage sheets, EPF ECRs, ESIC challans and; muster rolls and audit findings are issued to you monthly, in full, as per need. Nothing about your own deployment is ours to keep.',
   },
   {
     n: '02',
@@ -30,7 +30,7 @@ const CLAUSES = [
   {
     n: '03',
     title: 'Security',
-    body: 'Our team understands the place they protect. And behind every dependable team is a management that listens, deliberates, and acts together.',
+    body: 'We go the extra mile with our own people, because a site that keeps its faces is a site where visitors are recognised at the gate. On anything affecting staff, management reaches consensus first.',
   },
 ]
 
@@ -39,13 +39,13 @@ const DIRECTORS = [
     img: directorTejbir,
     role: 'FOUNDER · DIN 00002797',
     name: 'Mr. Tejbir Singh',
-    bio: 'Founded Hawk Eye in 1991 and wrote the selection criterion every guard is still measured against. B.A., LL.B., PGDSM — he sets the standard the company recruits, trains and deploys to.',
+    bio: 'B.A., LL.B., PGDSM. Wrote the selection criterion the company still runs on.',
   },
   {
     img: directorSukhbir,
     role: 'ADMINISTRATION · DIN 03569684',
     name: 'Mr. Sukhbir Singh Grewal',
-    bio: 'Has led deployment and compliance since October 2010 — the right people on every post, and the paperwork behind them in order. B.Com., PGDSM.',
+    bio: 'B.Com., PGDSM. Runs deployment and compliance since October 2010.',
   },
 ]
 
@@ -117,8 +117,7 @@ export function About() {
             VISION
           </p>
           <p data-reveal="" className={styles.visionText}>
-            To be a trusted leader in integrated security solutions, combining people, processes, and
-            technology to create safer, smarter, and more secure environments.
+            The most professional, ethical and highest-quality security company in the industry.
           </p>
         </div>
       </section>
@@ -146,10 +145,6 @@ export function About() {
           <p data-reveal="" className={styles.directorsLabel}>
             SIGNED OFF BY
           </p>
-          <p data-reveal="" className={styles.directorsIntro}>
-            Two directors answer for every post we run — one built the company in 1991, the other
-            has run its deployment and compliance since 2010.
-          </p>
           <div className={styles.directorsGrid}>
             {DIRECTORS.map((director) => (
               <figure data-reveal="" key={director.name} className={styles.director}>
@@ -162,15 +157,15 @@ export function About() {
               </figure>
             ))}
           </div>
-          <p data-reveal="" className={styles.licensedIn}>
-            LICENSED IN DELHI · CHANDIGARH · UTTAR PRADESH · HARYANA · HIMACHAL PRADESH
-          </p>
         </div>
       </section>
 
       <section className={styles.cta}>
         <div className={styles.ctaInner}>
-          <h2 className={styles.ctaHeading}>Choose security you can rely on</h2>
+          <div>
+            <p className={styles.ctaEyebrow}>SITE AUDIT</p>
+            <h2 className={styles.ctaHeading}>A supervisor walks your site before we quote</h2>
+          </div>
           <Link className={styles.ctaButton} to="/contact">
             Request a site survey
           </Link>

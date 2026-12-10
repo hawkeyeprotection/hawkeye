@@ -291,6 +291,15 @@
   justify-content: space-between;
 }
 
+.ctaEyebrow {
+  font-family: 'Martian Mono', monospace;
+  font-size: clamp(12px, 0.9vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 14px;
+}
+
 .ctaHeading {
   font-family: 'Big Shoulders Display', sans-serif;
   font-weight: 800;

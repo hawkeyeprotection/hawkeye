@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { useReveal } from '../../../hooks/useReveal'
+import { BackToTop } from '../BackToTop/BackToTop'
 import { Footer } from '../Footer/Footer'
 import { Header } from '../Header/Header'
 import { ScrollToTop } from '../ScrollToTop'
@@ -20,6 +21,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   )
 }

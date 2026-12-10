@@ -4,7 +4,7 @@ export const STAGES = [
     "day": "DAY 0",
     "label": "Your call",
     "title": "The call, and a straight answer",
-    "body": "You tell us the site and the requirement. If we cannot serve it well, we say so on the call rather than after the contract.",
+    "body": "You tell us the site and the requirements. If we cannot serve it well, we say so on the call rather than after the contract. Immediate response to the call, tell us your requirements",
     "owner": "Control desk",
     "doc": "Call note by email",
     "dur": "Same day"

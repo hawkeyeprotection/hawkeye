@@ -3,7 +3,7 @@ export const ROLES = [
   {
     "title": "Security guards",
     "tag": "ROLE 01 · MANNED GUARDING",
-    "intro": "The core post. A Hawk Eye guard is selected on fixed criteria, verified, and then briefed on your site specifically before he takes over the gate.",
+    "intro": "The core post. A Hawk Eye guard is selected on fixed criteria, verified, trained and then briefed on your site specifically before he takes over the gate.",
     "duties": "Gate and lobby duty, visitor verification, vehicle and material gate passes, floor and perimeter rounds, register discipline, surveillance, first response on fire or medical.",
     "training": "Three-week in-house curriculum by ex-servicemen; site-specific orientation; police verification and medical on record before deployment.",
     "sites": "Corporate campuses, hospitals, institutions, schools, showrooms, residential societies.",
@@ -39,8 +39,8 @@ export const ROLES = [
   {
     "title": "PSO & close protection",
     "tag": "ROLE 05 · PERSONAL",
-    "intro": "Dedicated personal security for promoters, executives, and families — discreet, vigilant, and prepared for high-risk situations.",
-    "duties": "Route recce and alternates, vehicle embus and debus drills, venue advance, crowd standoff, and baggage & package screening.",
+    "intro": "Discreet personal cover for promoters, expatriate staff and family details — trained to be unobtrusive in public and rehearsed for the moment it stops being routine.",
+    "duties": "Route recce and alternates, vehicle embus and debus drills, venue advance, crowd standoff, and bag & package screening.",
     "training": "Close-protection drills, defensive driving awareness, first aid, and conduct training for family and corporate settings.",
     "sites": "Residences, corporate travel, public appearances, airports, weddings and family functions.",
     "shifts": "Twelve-hour details, or round-the-clock with a two-man rotation and monitored by supervisor."
@@ -66,7 +66,7 @@ export const ROLES = [
   {
     "title": "Surveillance support",
     "tag": "ROLE 08 · CONTROL ROOM",
-    "intro": "Continuous real-time CCTV monitoring, health checks, and rapid footage retrieval to turn passive camera feeds into active security.",
+    "intro": "Cameras only work if somebody is watching and the footage can be found. Manned monitoring with camera health checks and a retrieval log.",
     "duties": "Control-room monitoring, camera health and blind-spot checks, footage retrieval on request, event logging against timestamps.",
     "training": "Attention and shift-rotation discipline, DVR and NVR operation, evidence handling, incident logging.",
     "sites": "Corporate campuses, hospitals, banks, showrooms and gated societies with existing CCTV.",
@@ -84,7 +84,7 @@ export const ROLES = [
   {
     "title": "Parking & traffic marshals",
     "tag": "ROLE 10 · TRAFFIC",
-    "intro": "The visible face of a busy site. Marshals keep the lane moving, the ambulance path open and, the customer’s first two minutes calm.",
+    "intro": "The visible face of a busy site. Marshals keep the lane moving, the ambulance path open and the customer’s first two minutes calm.",
     "duties": "Vehicle marshalling and slotting, lane discipline, ambulance and fire-tender path clearance, valet coordination, peak-hour queue control.",
     "training": "Traffic marshalling signals, peak-hour management, courtesy and language training, emergency lane protocol.",
     "sites": "Hospitals, showrooms, restaurants, institutions, malls and event venues.",
@@ -93,7 +93,7 @@ export const ROLES = [
   {
     "title": "Housekeeping & helpers",
     "tag": "ROLE 11 · SUPPORT",
-    "intro": "Complete facility support personnel provided under full statutory compliance, offering a unified service contract for your entire premises.",
+    "intro": "Supplied on the same statutory footing as guards, so one contract and one compliance pack covers the whole site.",
     "duties": "Cleaning cycles by area and frequency, washroom checks, waste segregation and handling, pantry service, material movement, despatch support.",
     "training": "Chemical handling and dilution, surface-specific cleaning, hygiene protocol for hospitals and kitchens, conduct on client floors.",
     "sites": "Offices, hospitals, institutions, restaurants and showrooms already under our guarding contract.",

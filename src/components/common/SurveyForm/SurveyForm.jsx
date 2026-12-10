@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import styles from './SurveySection.module.css'
+import styles from './SurveyForm.module.css'
 
 const STEP_NAMES = ['THE SITE', 'WHAT YOU NEED', 'YOUR DETAILS']
 
-/** The Home survey panel, exactly as in Hawk Eye Home.dc.html. */
-export function HomeSurveyForm() {
+/** The site-audit request form. One form, used on Home and on Contact. */
+export function SurveyForm() {
   const [step, setStep] = useState(1)
   const [sent, setSent] = useState(false)
 
@@ -51,7 +51,6 @@ export function HomeSurveyForm() {
               <option>Residential society</option>
               <option>Showroom</option>
               <option>Event</option>
-              <option>Other</option>
             </select>
           </label>
           <label className={styles.field}>

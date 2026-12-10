@@ -16,9 +16,9 @@ export function Services() {
         <div className={styles.heroInner}>
           <p className={styles.heroEyebrow}>SERVICES · ELEVEN ROLES, ONE STANDARD</p>
           <h1 className={styles.heroTitle}>
-            A post to
+            A post for
             <br />
-            strengthen <span className={styles.heroAccent}>every point</span>
+            every <span className={styles.heroAccent}>weak point</span>
           </h1>
         </div>
       </section>

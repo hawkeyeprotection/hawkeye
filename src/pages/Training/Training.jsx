@@ -138,7 +138,10 @@ export function Training() {
 
       <section className={styles.cta}>
         <div className={styles.ctaInner}>
-          <h2 className={styles.ctaHeading}>Sit in on a training day before you sign</h2>
+          <div>
+            <p className={styles.ctaEyebrow}>SITE AUDIT</p>
+            <h2 className={styles.ctaHeading}>Sit in on a training day before you sign</h2>
+          </div>
           <Link className={styles.ctaButton} to="/contact">
             Arrange a visit
           </Link>

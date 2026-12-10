@@ -289,6 +289,15 @@
   max-width: 52ch;
 }
 
+/* One clause body is marked like a highlighter pass over the words. */
+.clauseMark {
+  background: linear-gradient(transparent 12%, #FFE1DC 12%, #FFE1DC 92%, transparent 92%);
+  color: #10182A;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* --- directors --- */
 .directors {
   background: #0B1220;
@@ -377,14 +386,6 @@
   max-width: 36ch;
 }
 
-.licensedIn {
-  margin-top: 22px;
-  font-family: 'Martian Mono', monospace;
-  font-size: 10px;
-  line-height: 1.9;
-  color: #6E7F9E;
-}
-
 /* --- closing cta --- */
 .cta {
   background: #F7F8FA;
@@ -399,6 +400,15 @@
   gap: 22px;
   align-items: center;
   justify-content: space-between;
+}
+
+.ctaEyebrow {
+  font-family: 'Martian Mono', monospace;
+  font-size: clamp(12px, 0.9vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #B4231A;
+  margin-bottom: 14px;
 }
 
 .ctaHeading {

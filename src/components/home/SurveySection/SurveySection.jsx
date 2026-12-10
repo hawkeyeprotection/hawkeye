@@ -1,4 +1,4 @@
-import { HomeSurveyForm } from './HomeSurveyForm'
+import { SurveyForm } from '../../common/SurveyForm/SurveyForm'
 import styles from './SurveySection.module.css'
 
 export function SurveySection({ openState }) {
@@ -8,13 +8,15 @@ export function SurveySection({ openState }) {
         <div>
           <p className={styles.eyebrow}>05 — START HERE</p>
           <h2 className={styles.heading}>
-            The area manager walks your site first
+            A supervisor walks your site first
           </h2>
           <p className={styles.lede}>
-            Tell us what you need to protect. We will help you design the right security solution.
+            No quote before the walk. We look at the perimeter, the posts and the shift pattern,
+            write the scope, and price against it — usually inside two working days.
           </p>
 
           <div className={styles.contactBlock}>
+            <p className={styles.contactHeading}>CONTACT</p>
             <div>
               <p className={styles.contactLabel}>OFFICE</p>
               <p className={styles.contactValue}>
@@ -38,7 +40,7 @@ export function SurveySection({ openState }) {
         </div>
 
         <div className={styles.panel}>
-          <HomeSurveyForm />
+          <SurveyForm />
         </div>
       </div>
     </section>
