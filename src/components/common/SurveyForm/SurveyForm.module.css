@@ -119,4 +119,8 @@
 
 .buttonStart { margin-top: 4px; justify-self: start; }
 
-.demoNote { font-size: 12px; color: var(--he-text-muted); }
+.fieldset[hidden] { display: none; }
+
+.buttonSubmit:disabled { opacity: .7; cursor: progress; }
+
+.errorNote { font-size: 13.5px; line-height: 1.5; color: var(--he-red-deep); }

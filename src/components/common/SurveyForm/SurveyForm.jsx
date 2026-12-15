@@ -1,5 +1,15 @@
 import { useState } from 'react'
+import emailjs from '@emailjs/browser'
 import styles from './SurveyForm.module.css'
+
+// EmailJS account settings, read at build time. Set them in .env.local for local
+// work and in the hosting dashboard (Vercel → Settings → Environment Variables).
+const EMAILJS = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+}
+const EMAILJS_READY = Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey)
 
 const STEP_NAMES = ['THE SITE', 'WHAT YOU NEED', 'YOUR DETAILS']
 
@@ -7,6 +17,8 @@ const STEP_NAMES = ['THE SITE', 'WHAT YOU NEED', 'YOUR DETAILS']
 export function SurveyForm() {
   const [step, setStep] = useState(1)
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
 
   const next = () => setStep((s) => Math.min(3, s + 1))
   const prev = () => setStep((s) => Math.max(1, s - 1))
@@ -24,9 +36,42 @@ export function SurveyForm() {
 
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault()
-        setSent(true)
+        if (sending) return
+        setError('')
+        if (!EMAILJS_READY) {
+          setError('The form is not connected yet. Please call 011-46267000 instead.')
+          return
+        }
+        // All three steps stay in the form (only the current one is shown), so
+        // every answer is still here at submit time.
+        const data = Object.fromEntries(new FormData(e.currentTarget))
+        setSending(true)
+        try {
+          await emailjs.send(
+            EMAILJS.serviceId,
+            EMAILJS.templateId,
+            {
+              site_type: data.siteType,
+              city: data.city || '—',
+              service: data.service,
+              headcount: data.count || '—',
+              start_date: data.start || '—',
+              name: data.name,
+              company: data.company || '—',
+              phone: data.phone,
+              page: window.location.href,
+              submitted_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+            },
+            { publicKey: EMAILJS.publicKey },
+          )
+          setSent(true)
+        } catch {
+          setError('Your request could not be sent. Please try again, or call 011-46267000.')
+        } finally {
+          setSending(false)
+        }
       }}
     >
       <div className={styles.stepHeader}>
@@ -40,8 +85,7 @@ export function SurveyForm() {
         <span className={`${styles.segment} ${step >= 3 ? styles.segmentActive : ''}`} />
       </div>
 
-      {step === 1 && (
-        <div className={styles.fieldset}>
+      <div className={styles.fieldset} hidden={step !== 1}>
           <label className={styles.field}>
             <span className={styles.fieldLabel}>SITE TYPE</span>
             <select name="siteType" className={styles.select}>
@@ -65,10 +109,8 @@ export function SurveyForm() {
             Next: what you need &rarr;
           </button>
         </div>
-      )}
 
-      {step === 2 && (
-        <div className={styles.fieldset}>
+      <div className={styles.fieldset} hidden={step !== 2}>
           <label className={styles.field}>
             <span className={styles.fieldLabel}>SERVICE</span>
             <select name="service" className={styles.select}>
@@ -99,10 +141,8 @@ export function SurveyForm() {
             </button>
           </div>
         </div>
-      )}
 
-      {step === 3 && (
-        <div className={styles.fieldset}>
+      <div className={styles.fieldset} hidden={step !== 3}>
           <label className={styles.field}>
             <span className={styles.fieldLabel}>NAME</span>
             <input name="name" required className={styles.input} />
@@ -121,13 +161,16 @@ export function SurveyForm() {
             <button type="button" onClick={prev} className={styles.buttonSecondary}>
               &larr; Back
             </button>
-            <button type="submit" className={styles.buttonSubmit}>
-              Send request &rarr;
+            <button type="submit" className={styles.buttonSubmit} disabled={sending}>
+              {sending ? 'Sending…' : <>Send request &rarr;</>}
             </button>
           </div>
-          <p className={styles.demoNote}>Demo form — nothing is submitted yet.</p>
+          {error && (
+            <p className={styles.errorNote} role="alert">
+              {error}
+            </p>
+          )}
         </div>
-      )}
     </form>
   )
 }
