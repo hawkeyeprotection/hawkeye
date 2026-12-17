@@ -4,7 +4,7 @@ import directorTejbir from '../../assets/images/brand/director-tejbir.png'
 import styles from './About.module.css'
 
 const HERO_IMAGE =
-  'https://images.pexels.com/photos/34954627/pexels-photo-34954627.jpeg?auto=compress&cs=tinysrgb&w=1800'
+  'https://images.pexels.com/photos/17649450/pexels-photo-17649450.jpeg?auto=compress&cs=tinysrgb&w=1800'
 
 const VISION_IMAGE =
   'https://images.pexels.com/photos/8285775/pexels-photo-8285775.jpeg?auto=compress&cs=tinysrgb&w=1800'

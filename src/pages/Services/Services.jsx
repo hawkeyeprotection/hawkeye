@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ROLES } from '../../data/roles'
+import BAND_IMAGE from '../../assets/images/banners/services-band.jpg'
 import styles from './Services.module.css'
-
-const BAND_IMAGE =
-  'https://images.pexels.com/photos/18313627/pexels-photo-18313627.jpeg?auto=compress&cs=tinysrgb&w=1800'
 
 export function Services() {
   const [active, setActive] = useState(0)
